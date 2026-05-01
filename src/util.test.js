@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkSet,
   checkSetUltra,
+  computeState,
   conjugateCard,
   filter,
   findSet,
@@ -85,6 +86,80 @@ it("initializes junior deck", () => {
   expect(initializeDeck(generateCards(), "normal")).has.length(81);
   expect(initializeDeck(generateCards(), "setchain")).has.length(81);
   expect(initializeDeck(generateCards(), "ultraset")).has.length(81);
+});
+
+describe("computeState() rejects non-sets", () => {
+  function gameData(deck, events) {
+    return {
+      deck,
+      events: Object.fromEntries(
+        events.map((e, i) => [String(i), { ...e, time: i + 1 }]),
+      ),
+    };
+  }
+
+  it("normal mode ignores three cards that aren't a set", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0000", c2: "0001", c3: "0010", user: "u" },
+      ]),
+      "normal",
+    );
+    expect(state.history).toHaveLength(0);
+    expect(state.scores).toEqual({});
+  });
+
+  it("normal mode still accepts a real set", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0001", c2: "0002", c3: "0000", user: "u" },
+      ]),
+      "normal",
+    );
+    expect(state.scores["u"]).toBe(1);
+  });
+
+  it("setchain mode ignores a non-set opening", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0000", c2: "0001", c3: "0010", user: "u" },
+      ]),
+      "setchain",
+    );
+    expect(state.history).toHaveLength(0);
+  });
+
+  it("setchain mode ignores a non-set continuation", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0001", c2: "0002", c3: "0000", user: "u1" },
+        { c1: "0000", c2: "0011", c3: "0021", user: "u2" },
+      ]),
+      "setchain",
+    );
+    expect(state.history).toHaveLength(1);
+    expect(state.scores["u2"]).toBeUndefined();
+  });
+
+  it("ultraset mode ignores four cards that aren't an ultraset", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0000", c2: "1111", c3: "2222", c4: "1212", user: "u" },
+      ]),
+      "ultraset",
+    );
+    expect(state.history).toHaveLength(0);
+  });
+
+  it("ultraset mode still accepts a real ultraset", () => {
+    const state = computeState(
+      gameData(generateCards(), [
+        { c1: "0001", c2: "0002", c3: "1202", c4: "2101", user: "u" },
+      ]),
+      "ultraset",
+    );
+    expect(state.scores["u"]).toBe(1);
+  });
 });
 
 describe("bad-words filter", () => {
