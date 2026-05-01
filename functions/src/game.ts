@@ -127,6 +127,8 @@ function deleteCards(deck: Set<string>, cards: string[]) {
 function replayEventNormal(deck: Set<string>, event: GameEvent) {
   const cards = [event.c1, event.c2, event.c3];
   if (!isValid(deck, cards)) return false;
+  // Cards have to actually form a set, not just be three distinct cards on the board
+  if (!checkSet(event.c1, event.c2, event.c3)) return false;
   deleteCards(deck, cards);
   return true;
 }
@@ -148,6 +150,7 @@ function replayEventChain(
     const prev = [prevEvent.c1, prevEvent.c2, prevEvent.c3];
     ok &&= prev.includes(c1);
   }
+  ok &&= checkSet(c1, c2, c3);
   if (!ok) return;
 
   const cards = history.length === 0 ? [c1, c2, c3] : [c2, c3];
@@ -159,6 +162,7 @@ function replayEventChain(
 function replayEventUltra(deck: Set<string>, event: GameEvent) {
   const cards = [event.c1, event.c2, event.c3, event.c4!];
   if (!isValid(deck, cards)) return false;
+  if (!checkSetUltra(event.c1, event.c2, event.c3, event.c4!)) return false;
   deleteCards(deck, cards);
   return true;
 }

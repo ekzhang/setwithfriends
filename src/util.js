@@ -257,6 +257,8 @@ function processEventNormal(internalGameState, event) {
   const { current, used } = internalGameState;
   const cards = [event.c1, event.c2, event.c3];
   if (hasDuplicates(used, cards)) return;
+  // Cards have to actually form a set, not just be three distinct cards on the board
+  if (!checkSet(event.c1, event.c2, event.c3)) return;
   processValidEvent(internalGameState, event, cards);
 
   const minSize = Math.max(internalGameState.boardSize - 3, 12);
@@ -276,6 +278,7 @@ function processEventChain(internalGameState, event) {
   } else {
     ok &&= !used[c1];
   }
+  ok &&= checkSet(c1, c2, c3);
   if (!ok) return;
 
   const cards = history.length === 0 ? [c1, c2, c3] : [c2, c3];
@@ -291,6 +294,7 @@ function processEventUltra(internalGameState, event) {
   const { used, current } = internalGameState;
   const cards = [event.c1, event.c2, event.c3, event.c4];
   if (hasDuplicates(used, cards)) return;
+  if (!checkSetUltra(event.c1, event.c2, event.c3, event.c4)) return;
   processValidEvent(internalGameState, event, cards);
 
   const minSize = Math.max(internalGameState.boardSize - 4, 12);
