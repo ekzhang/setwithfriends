@@ -38,7 +38,7 @@ const useStyles = makeStyles((theme) => ({
   sideColumn: {
     display: "flex",
     flexDirection: "column",
-    justifyContent: "center",
+    justifyContent: "flex-start",
     [theme.breakpoints.up("lg")]: {
       maxHeight: 543,
     },
