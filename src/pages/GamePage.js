@@ -38,7 +38,7 @@ const useStyles = makeStyles((theme) => ({
   sideColumn: {
     display: "flex",
     flexDirection: "column",
-    justifyContent: "center",
+    justifyContent: "flex-start",
     [theme.breakpoints.up("lg")]: {
       maxHeight: 543,
     },
@@ -51,7 +51,7 @@ const useStyles = makeStyles((theme) => ({
   },
   mainColumn: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   doneOverlay: {
     position: "absolute",
