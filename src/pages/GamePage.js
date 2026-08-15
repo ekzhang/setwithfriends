@@ -51,7 +51,7 @@ const useStyles = makeStyles((theme) => ({
   },
   mainColumn: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   doneOverlay: {
     position: "absolute",
