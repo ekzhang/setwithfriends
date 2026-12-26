@@ -14,8 +14,9 @@ import { fileURLToPath } from "node:url";
 
 // Patch for __dirname not being available in ES modules.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectId = "demo-setparty";
 
-console.log("[setwithfriends] Starting development script...");
+console.log("[setparty] Starting development script...");
 
 let build, emulators, app;
 
@@ -41,7 +42,7 @@ emulators = spawn(
   [
     "emulators:start",
     "--project",
-    "staging",
+    projectId,
     "--import=./data",
     "--export-on-exit",
   ],
@@ -61,7 +62,7 @@ app.stdout.pipe(process.stdout);
 
 const pubsub = new PubSub({
   apiEndpoint: "localhost:8085",
-  projectId: "setwithfriends-dev",
+  projectId,
 });
 
 // This is a workaround for the Pub/Sub emulator not supporting scheduled functions.
@@ -96,7 +97,7 @@ async function shutdown() {
     waitForChild(emulators),
     waitForChild(app),
   ]);
-  console.log("[setwithfriends] Finished development script, goodbye!");
+  console.log("[setparty] Finished development script, goodbye!");
 }
 
 process.on("SIGINT", shutdown);

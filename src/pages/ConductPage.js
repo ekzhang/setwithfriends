@@ -1,5 +1,4 @@
 import Container from "@mui/material/Container";
-import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
@@ -82,16 +81,7 @@ function ConductPage() {
           </ul>
         </Typography>
         <Typography variant="body1" gutterBottom>
-          Questions? Please join the{" "}
-          <Link
-            target="_blank"
-            rel="noopener"
-            href="https://discord.gg/XbjJyc9"
-            underline="hover"
-          >
-            official Discord server
-          </Link>{" "}
-          and contact a moderator.
+          Questions? Contact the site administrator.
         </Typography>
       </Paper>
       <Typography

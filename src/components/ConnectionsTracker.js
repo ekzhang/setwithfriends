@@ -39,8 +39,6 @@ function ConnectionsTracker() {
   useEffect(() => {
     const con = connectionRef;
     if (con) {
-      firebase.analytics().setCurrentScreen(location.pathname);
-      firebase.analytics().logEvent("screen_view");
       const update = (snap) => {
         if (snap.val() !== location.pathname) {
           con.set(location.pathname);

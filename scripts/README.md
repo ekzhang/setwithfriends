@@ -7,8 +7,9 @@ which can be done by admin users following the
 [instructions here](https://firebase.google.com/docs/admin/setup). Download the
 secret, and save it to a file in this folder called `credential.json`.
 
-After downloading the credentials file, you can run scripts with `npm install`
-and `node .`.
+After downloading the credentials file, install dependencies with `npm ci`. Set
+`FIREBASE_PROJECT_ID` and `FIREBASE_DATABASE_URL` to the intended project, then
+run `node .`. The service account must belong to that project.
 
 ## Structure
 

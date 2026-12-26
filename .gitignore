@@ -22,3 +22,8 @@ pids
 *.pid
 *.seed
 *.pid.lock
+
+# Local environment configuration
+.env
+.env.*
+!.env.example

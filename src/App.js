@@ -14,7 +14,6 @@ import BannedPage from "./pages/BannedPage";
 import ConductPage from "./pages/ConductPage";
 import GamePage from "./pages/GamePage";
 import HelpPage from "./pages/HelpPage";
-import LegalPage from "./pages/LegalPage";
 import LoadingPage from "./pages/LoadingPage";
 import LobbyPage from "./pages/LobbyPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -165,7 +164,6 @@ function App() {
                   <Route path="/help" element={<HelpPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/conduct" element={<ConductPage />} />
-                  <Route path="/legal" element={<LegalPage />} />
                   <Route path="/" element={<LobbyPage />} />
                   <Route path="/room/:id" element={<RoomPage />} />
                   <Route path="/game/:id" element={<GamePage />} />

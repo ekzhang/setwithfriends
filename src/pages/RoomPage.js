@@ -83,7 +83,6 @@ function RoomPage() {
         .database()
         .ref()
         .update(updates)
-        .then(() => firebase.analytics().logEvent("join_game", { gameId }))
         .catch((reason) => {
           console.warn(`Failed to join game (${reason})`);
         });

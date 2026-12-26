@@ -1,10 +1,10 @@
 {
-  "name": "setwithfriends",
+  "name": "setparty",
   "type": "module",
   "version": "1.0.0",
-  "repository": "https://github.com/ekzhang/setwithfriends",
+  "repository": "https://github.com/heewonseo7/setparty",
   "license": "MIT",
-  "description": "Online, real-time set application hosted on Firebase.",
+  "description": "A multiplayer puzzle party game.",
   "keywords": [],
   "main": "src/index.js",
   "dependencies": {

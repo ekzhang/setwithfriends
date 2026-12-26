@@ -76,7 +76,7 @@ function Navbar({
       <Toolbar variant="dense">
         <Typography variant="h6" style={{ flexGrow: 1, whiteSpace: "nowrap" }}>
           <InternalLink underline="none" color="inherit" to="/">
-            Set with Friends
+            setparty
           </InternalLink>
         </Typography>
         <Typography
@@ -144,7 +144,7 @@ function Navbar({
               <Link
                 target="_blank"
                 rel="noopener"
-                href={`https://github.com/ekzhang/setwithfriends/releases/tag/v${version}`}
+                href={`https://github.com/heewonseo7/setparty/releases/tag/v${version}`}
                 underline="hover"
               >
                 Release Notes

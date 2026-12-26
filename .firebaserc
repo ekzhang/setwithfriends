@@ -1,6 +1,5 @@
 {
   "projects": {
-    "default": "setwithfriends",
-    "staging": "setwithfriends-dev"
+    "default": "demo-setparty"
   }
 }

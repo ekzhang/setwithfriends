@@ -196,7 +196,6 @@ function LobbyPage() {
         }
       }
       // Successful game creation
-      firebase.analytics().logEvent("create_game", { gameId, access });
       setRedirect(`/room/${gameId}`);
       return;
     }
@@ -328,19 +327,10 @@ function LobbyPage() {
         <Link
           target="_blank"
           rel="noopener"
-          href="https://github.com/ekzhang/setwithfriends"
+          href="https://github.com/heewonseo7/setparty"
           underline="hover"
         >
           GitHub
-        </Link>{" "}
-        •{" "}
-        <Link
-          target="_blank"
-          rel="noopener"
-          href="https://discord.gg/XbjJyc9"
-          underline="hover"
-        >
-          Discord
         </Link>
       </Typography>
     </Container>

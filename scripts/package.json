@@ -2,9 +2,9 @@
   "name": "scripts",
   "type": "module",
   "version": "1.0.0",
-  "repository": "https://github.com/ekzhang/setwithfriends",
+  "repository": "https://github.com/heewonseo7/setparty",
   "license": "MIT",
-  "description": "Internal scripts for Set with Friends.",
+  "description": "Administrative scripts for setparty.",
   "main": "src/index.js",
   "dependencies": {
     "firebase-admin": "^13.0.2",

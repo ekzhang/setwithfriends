@@ -22,8 +22,8 @@ function HelpPage() {
           Rules
         </Typography>
         <Typography variant="body1" gutterBottom>
-          Welcome to Set with Friends! This web app allows you to play Set, the
-          popular real-time card game designed by Marsha Falco in 1974 (
+          Welcome to setparty! This web app allows you to play Set, the popular
+          real-time card game designed by Marsha Falco in 1974 (
           <Link
             href="https://en.wikipedia.org/wiki/Set_(card_game)"
             underline="hover"
@@ -265,10 +265,10 @@ function HelpPage() {
           Rating system
         </Typography>
         <Typography variant="body1" gutterBottom>
-          Set with Friends includes a rating system based on the well known Elo
-          system. The system assigns a number to every player, and updates its
-          value based on your performance compared to your opponents. The
-          ratings are tracked separately for each game mode.
+          setparty includes a rating system based on the well known Elo system.
+          The system assigns a number to every player, and updates its value
+          based on your performance compared to your opponents. The ratings are
+          tracked separately for each game mode.
         </Typography>
         <Typography variant="body1" gutterBottom>
           Like in chess, each player initially starts with a rating of{" "}

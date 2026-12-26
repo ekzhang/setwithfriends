@@ -1,5 +1,4 @@
 import Container from "@mui/material/Container";
-import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 
 function BannedPage({ time }) {
@@ -14,17 +13,7 @@ function BannedPage({ time }) {
         <strong>you have been banned until {date.toLocaleString()}</strong>.
       </Typography>
       <Typography variant="body1" align="center" gutterBottom>
-        Please take some time to cool off. If you have questions about this,
-        contact a moderator on{" "}
-        <Link
-          target="_blank"
-          rel="noopener"
-          href="https://discord.gg/XbjJyc9"
-          underline="hover"
-        >
-          Discord
-        </Link>
-        .
+        If you believe this was a mistake, contact the site administrator.
       </Typography>
     </Container>
   );

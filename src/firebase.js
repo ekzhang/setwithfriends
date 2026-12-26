@@ -1,4 +1,3 @@
-import "firebase/compat/analytics";
 import firebase from "firebase/compat/app";
 import "firebase/compat/auth";
 import "firebase/compat/database";
@@ -16,8 +15,6 @@ if (isDev) {
   firebase.database().useEmulator("localhost", 9000);
   firebase.functions().useEmulator("localhost", 5001);
   // firebase.storage().useEmulator("localhost", 9199);
-} else {
-  firebase.analytics();
 }
 
 export const authProvider = new firebase.auth.GoogleAuthProvider();

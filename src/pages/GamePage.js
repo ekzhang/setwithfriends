@@ -208,7 +208,6 @@ function GamePage() {
       gameMode === "ultraset"
         ? { c1: cards[0], c2: cards[1], c3: cards[2], c4: cards[3] }
         : { c1: cards[0], c2: cards[1], c3: cards[2] };
-    firebase.analytics().logEvent("find_set", event);
     firebase
       .database()
       .ref(`gameData/${gameId}/events`)
@@ -372,7 +371,6 @@ function GamePage() {
       mode: game.mode,
       enableHint: game.enableHint,
     };
-    firebase.analytics().logEvent("play_again", newGame);
     try {
       await createGame(newGame);
     } catch (error) {

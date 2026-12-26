@@ -1,49 +1,28 @@
-/** This file contains all public configuration variables for different environments. */
+export const isDev = import.meta.env.MODE === "development";
+export const version = import.meta.env.VITE_APP_VERSION ?? null;
 
-const config = {
-  development: {
-    firebase: {
-      apiKey: "AIzaSyB6jICg__HEdtZRcSoIoeUMau41jvKNwvU",
-      authDomain: "setwithfriends-dev.web.app",
-      databaseURL: "https://setwithfriends-dev.firebaseio.com",
-      projectId: "setwithfriends-dev",
-      storageBucket: "setwithfriends-dev.appspot.com",
-      appId: "1:369319422608:web:b9038b38a1bd598048c615",
-    },
-  },
-  preview: {
-    firebase: {
-      apiKey: "AIzaSyB6jICg__HEdtZRcSoIoeUMau41jvKNwvU",
-      authDomain: "setwithfriends-dev.web.app",
-      databaseURL: "https://setwithfriends-dev.firebaseio.com",
-      projectId: "setwithfriends-dev",
-      storageBucket: "setwithfriends-dev.appspot.com",
-      messagingSenderId: "369319422608",
-      appId: "1:369319422608:web:b9038b38a1bd598048c615",
-      measurementId: "G-GN0204W8F7",
-    },
-  },
-  production: {
-    firebase: {
-      apiKey: "AIzaSyCeKQ4rauZ_fq1rEIPJ8m5XfppwjtmTZBY",
-      authDomain: "setwithfriends.com",
-      databaseURL: "https://setwithfriends.firebaseio.com",
-      projectId: "setwithfriends",
-      storageBucket: "setwithfriends.appspot.com",
-      messagingSenderId: "970544876139",
-      appId: "1:970544876139:web:06295fe4079007f76abf2e",
-      measurementId: "G-QDX193SN7R",
-    },
-  },
-};
+const firebase = isDev
+  ? {
+      apiKey: "demo-setparty",
+      authDomain: "demo-setparty.firebaseapp.com",
+      databaseURL: "https://demo-setparty-default-rtdb.firebaseio.com",
+      projectId: "demo-setparty",
+      storageBucket: "demo-setparty.appspot.com",
+      appId: "1:000000000000:web:0000000000000000000000",
+    }
+  : {
+      apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+      databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+      projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+      storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+      appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    };
 
-/** The environment of the application. */
-export const env = import.meta.env.MODE || "development";
+if (!isDev && Object.values(firebase).some((value) => !value)) {
+  throw new Error(
+    "Missing Firebase configuration. Set the VITE_FIREBASE_* variables.",
+  );
+}
 
-/** Indicates whether the app is running in development, on emulator. */
-export const isDev = env === "development";
-
-/** The version number (A.B.C) of the application, set by CI in production builds. */
-export const version = import.meta.env.VITE_SWF_VERSION ?? null;
-
-export default config[env];
+export default { firebase };
