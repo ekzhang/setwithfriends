@@ -4,10 +4,10 @@ import process from "node:process";
 
 import { fixGames } from "./fixGames.js";
 import { sanitizeNames } from "./sanitizeNames.js";
-import { listAdmins, listPatrons, toggleAdmin } from "./users.js";
+import { listAdmins, toggleAdmin } from "./users.js";
 
 // Add scripts as functions to this array
-const scripts = [listAdmins, listPatrons, toggleAdmin, sanitizeNames, fixGames];
+const scripts = [listAdmins, toggleAdmin, sanitizeNames, fixGames];
 
 initializeApp({
   credential: cert("./credential.json"),

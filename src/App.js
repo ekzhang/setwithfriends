@@ -12,7 +12,6 @@ import useStorage from "./hooks/useStorage";
 import AboutPage from "./pages/AboutPage";
 import BannedPage from "./pages/BannedPage";
 import ConductPage from "./pages/ConductPage";
-import DonatePage from "./pages/DonatePage";
 import GamePage from "./pages/GamePage";
 import HelpPage from "./pages/HelpPage";
 import LegalPage from "./pages/LegalPage";
@@ -166,7 +165,6 @@ function App() {
                   <Route path="/help" element={<HelpPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/conduct" element={<ConductPage />} />
-                  <Route path="/donate" element={<DonatePage />} />
                   <Route path="/legal" element={<LegalPage />} />
                   <Route path="/" element={<LobbyPage />} />
                   <Route path="/room/:id" element={<RoomPage />} />

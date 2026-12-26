@@ -13,7 +13,6 @@ import useSound from "use-sound";
 import failSfx from "../assets/failedSetSound.mp3";
 import foundSfx from "../assets/successfulSetSound.mp3";
 import Chat from "../components/Chat";
-import DonateDialog from "../components/DonateDialog";
 import Game from "../components/Game";
 import GameSidebar from "../components/GameSidebar";
 import Loading from "../components/Loading";
@@ -388,9 +387,6 @@ function GamePage() {
 
   return (
     <Container sx={{ pb: 2 }}>
-      <DonateDialog
-        active={game.status === "done" && !spectating && !user.patron}
-      />
       <Snackbar
         anchorOrigin={{
           vertical: "bottom",

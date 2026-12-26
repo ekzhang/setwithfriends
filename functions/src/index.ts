@@ -1,21 +1,13 @@
 import { initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
 import { type DataSnapshot, getDatabase } from "firebase-admin/database";
 import { getStorage } from "firebase-admin/storage";
 import * as functions from "firebase-functions/v1";
 import PQueue from "p-queue";
-import Stripe from "stripe";
 
 import { GameMode, findSet, generateDeck, replayEvents } from "./game";
 import { gzip } from "./utils";
 
 initializeApp(); // Sets the default Firebase app.
-
-const stripe = process.env.FUNCTIONS_EMULATOR
-  ? (null as any)
-  : new Stripe(functions.config().stripe.secret, {
-      apiVersion: "2024-12-18.acacia",
-    });
 
 // Hack: In Firebase v13, `admin.database.ServerValue.TIMESTAMP`
 // does not work anymore from TypeScript.
@@ -320,38 +312,6 @@ export const createGame = functions.https.onCall(async (data, context) => {
   return snapshot.val();
 });
 
-/** Generate a link to the customer portal. */
-export const customerPortal = functions.https.onCall(async (data, context) => {
-  if (!context.auth) {
-    throw new functions.https.HttpsError(
-      "failed-precondition",
-      "This function must be called while authenticated.",
-    );
-  }
-
-  const user = await getAuth().getUser(context.auth.uid);
-  if (!user.email) {
-    throw new functions.https.HttpsError(
-      "failed-precondition",
-      "This function must be called by an authenticated user with email.",
-    );
-  }
-
-  const customerResponse = await stripe.customers.list({ email: user.email });
-  if (!customerResponse.data.length) {
-    throw new functions.https.HttpsError(
-      "not-found",
-      `A subscription with email ${user.email} was not found.`,
-    );
-  }
-
-  const portalResponse = await stripe.billingPortal.sessions.create({
-    customer: customerResponse.data[0].id,
-    return_url: data.returnUrl,
-  });
-  return portalResponse.url;
-});
-
 /** Periodically remove stale user connections */
 export const clearConnections = functions.pubsub
   .schedule("every 1 minutes")
@@ -373,55 +333,6 @@ export const clearConnections = functions.pubsub
     actions.push(getDatabase().ref("stats/onlineUsers").set(numUsers));
     await Promise.all(actions);
   });
-
-/** Webhook that handles Stripe customer events. */
-export const handleStripe = functions.https.onRequest(async (req, res) => {
-  const payload = req.rawBody;
-  const sig = req.get("stripe-signature");
-
-  if (!sig) {
-    res.status(400).send("Webhook Error: Missing stripe-signature");
-    return;
-  }
-
-  const { endpoint_secret } = functions.config().stripe;
-  let event;
-  try {
-    event = stripe.webhooks.constructEvent(payload, sig, endpoint_secret);
-  } catch (error: any) {
-    res.status(400).send(`Webhook Error: ${error.message}`);
-    return;
-  }
-
-  console.log(`Received ${event.type}: ${JSON.stringify(event.data)}`);
-  if (
-    event.type === "customer.subscription.created" ||
-    event.type === "customer.subscription.deleted"
-  ) {
-    const subscription = event.data.object as Stripe.Subscription;
-    const { email } = (await stripe.customers.retrieve(
-      subscription.customer as string,
-    )) as Stripe.Response<Stripe.Customer>;
-
-    if (email) {
-      const user = await getAuth()
-        .getUserByEmail(email)
-        .catch(() => null);
-
-      if (user) {
-        const newState = event.type === "customer.subscription.created";
-        await getDatabase().ref(`users/${user.uid}/patron`).set(newState);
-        console.log(`Processed ${email} (${user.uid}): newState = ${newState}`);
-      } else {
-        console.log(`Failed to find user: ${email}`);
-      }
-    } else {
-      console.log("Subscription event received with no email, ignoring");
-    }
-  }
-
-  res.status(200).end();
-});
 
 /**
  * Archive a game state from RTDB to GCS, reducing the storage tier.

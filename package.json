@@ -14,7 +14,6 @@
     "@mui/material": "^6.2.1",
     "@mui/styles": "^6.2.1",
     "@react-spring/web": "^9.7.5",
-    "@stripe/stripe-js": "^5.4.0",
     "bad-words": "^4.0.0",
     "chart.js": "^4.4.7",
     "clone-deep": "^4.0.1",

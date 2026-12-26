@@ -5,8 +5,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import makeStyles from "@mui/styles/makeStyles";
 import clsx from "clsx";
-import { useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
 
 import { UserContext } from "../context";
 import firebase from "../firebase";
@@ -32,16 +31,7 @@ const useStyles = makeStyles({
 
 function UserColorDialog({ open, onClose, title }) {
   const user = useContext(UserContext);
-  const navigate = useNavigate();
   const classes = useStyles();
-
-  // Only allow access to patrons
-  useEffect(() => {
-    if (open && !user.patron) {
-      onClose();
-      navigate("/donate");
-    }
-  });
 
   function handleChange(color) {
     firebase.database().ref(`users/${user.id}/color`).set(color);

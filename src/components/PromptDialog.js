@@ -5,15 +5,13 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
-import { useContext, useState } from "react";
+import { useState } from "react";
 
-import { UserContext } from "../context";
 import { filter } from "../util";
 
 function PromptDialog(props) {
   const { open, onClose, title, message, label, maxLength } = props;
   const [value, setValue] = useState("");
-  const user = useContext(UserContext);
 
   function handleClose() {
     onClose(null);
@@ -25,10 +23,7 @@ function PromptDialog(props) {
       alert(
         "We detected that your input contains profane language. If you think this was a mistake, please let us know!",
       );
-    } else if (
-      !user.patron &&
-      !value.match(/^[\p{L}\p{M}\p{N}\p{P}\p{Zs}]*$/u)
-    ) {
+    } else if (!value.match(/^[\p{L}\p{M}\p{N}\p{P}\p{Zs}]*$/u)) {
       alert("Please use only letters, numbers, and punctuation.");
     } else {
       onClose(value);

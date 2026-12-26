@@ -1,9 +1,6 @@
 import SecurityIcon from "@mui/icons-material/Security";
-import WhatshotIcon from "@mui/icons-material/Whatshot";
 import { useTheme } from "@mui/material/styles";
 import makeStyles from "@mui/styles/makeStyles";
-import clsx from "clsx";
-import { useNavigate } from "react-router-dom";
 
 import useFirebaseRef from "../hooks/useFirebaseRef";
 import useStats from "../hooks/useStats";
@@ -17,12 +14,6 @@ const useStyles = makeStyles(() => ({
     left: "-0.1em",
     top: "0.15em",
     color: "inherit",
-  },
-  patronIcon: {
-    cursor: "pointer",
-    "&:hover": {
-      filter: `drop-shadow(0.1rem 0rem 0.2rem)`,
-    },
   },
   rating: {
     display: "inline-block",
@@ -41,13 +32,11 @@ function User({
   style,
   component,
   render,
-  forcePatron,
   showIcon,
   showRating,
   ...other
 }) {
   const theme = useTheme();
-  const navigate = useNavigate();
   const classes = useStyles();
 
   const [user, loading] = useFirebaseRef(`users/${id}`);
@@ -56,11 +45,6 @@ function User({
   if (loading) {
     return null;
   }
-
-  const handlePatronClick = (e) => {
-    e.preventDefault();
-    navigate("/donate");
-  };
 
   const Component = component || "span";
   const userEl = (
@@ -79,16 +63,9 @@ function User({
           {loadingStats ? "⋯" : Math.round(stats[showRating].rating)}
         </span>
       )}
-      {showIcon &&
-        (user.admin ? (
-          // Moderator icon takes precedence over patron icon.
-          <SecurityIcon className={classes.inlineIcon} />
-        ) : user.patron || forcePatron ? (
-          <WhatshotIcon
-            className={clsx(classes.inlineIcon, classes.patronIcon)}
-            onClick={handlePatronClick}
-          />
-        ) : null)}
+      {showIcon && user.admin && (
+        <SecurityIcon className={classes.inlineIcon} />
+      )}
       <span>{user.name}</span>
     </Component>
   );

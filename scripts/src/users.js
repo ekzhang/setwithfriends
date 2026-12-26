@@ -19,14 +19,6 @@ export async function listAdmins() {
   }
 }
 
-export async function listPatrons() {
-  for await (const [userId, user] of databaseIterator("users")) {
-    if (user.child("patron").val()) {
-      console.log(userId, displayUser(user));
-    }
-  }
-}
-
 export async function toggleAdmin() {
   const { userId } = await inquirer.prompt([
     { type: "input", name: "userId", message: "Enter the user ID:" },
